@@ -1,0 +1,16 @@
+{
+  "name": "CaptionPilot",
+  "short_name": "CapPilot",
+  "description": "AI social captions and hashtags you build locally with your own key. Instagram, TikTok, X, LinkedIn. Free tier; Pro is a one-time payment.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#7c3aed",
+  "orientation": "any",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-44.svg", "sizes": "44x44", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

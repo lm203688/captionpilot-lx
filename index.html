@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CaptionPilot — AI social captions and hashtags, built locally with your own key. Instagram, TikTok, X, LinkedIn. Free tier; Pro is a one-time $12.99." />
+  <title>CaptionPilot — AI social captions and hashtags, built locally</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#7c3aed" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>CaptionPilot</h1>
+        <p class="tagline">AI social captions and hashtags, built locally</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">CaptionPilot — AI-generated, informational, may contain errors. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "CaptionPilot",
+  "modules": ["db", "gemini-extract", "settings", "captionpilot", "pro"],
+  "primaryTab": "captionpilot",
+  "modulesCfg": {
+    "db": { "name": "captionpilot", "version": 1, "stores": [ { "name": "captions", "keyPath": "id", "indexes": [ { "name": "createdAt", "keyPath": "createdAt" } ] }, { "name": "calendar", "keyPath": "id", "indexes": [ { "name": "date", "keyPath": "date" } ] }, { "name": "templates", "keyPath": "id" } ] },
+    "settings": { "storageKey": "captionpilot_ai_key", "providers": [ { "id": "gemini", "label": "Gemini", "supported": true }, { "id": "openai", "label": "OpenAI", "supported": false }, { "id": "anthropic", "label": "Anthropic", "supported": false } ] },
+    "captionpilot": { "freeGenerations": 10, "platforms": [ { "id": "ig", "label": "Instagram" }, { "id": "tiktok", "label": "TikTok" }, { "id": "x", "label": "X" }, { "id": "linkedin", "label": "LinkedIn" } ], "tones": [ { "id": "professional", "label": "Professional" }, { "id": "casual", "label": "Casual" }, { "id": "humorous", "label": "Humorous" }, { "id": "inspirational", "label": "Inspirational" }, { "id": "educational", "label": "Educational" } ] }
+  },
+  "ai": {
+    "required": ["versions"],
+    "prompt": "You are CaptionPilot. Write social media captions for the topic, tone, and platforms the user specifies. For each platform, return 3 distinct captions suited to that platform's style, plus a hashtag list. Use ONLY the details the user provides. Never claim a fact is verified, never promise virality, never use 'fact-checked' or 'guaranteed viral'. Content is informational and AI-generated and may contain errors. Respond with JSON only: {\"versions\":[{\"platform\":\"Instagram\",\"text\":\"...\",\"tags\":[\"#...\"]}]}. Return JSON only.",
+    "mock": { "versions": [ { "platform": "Instagram", "text": "Offline preview only. Add your Gemini key to generate captions.", "tags": ["#preview", "#localonly"] }, { "platform": "TikTok", "text": "Offline preview only. Add your Gemini key to generate captions.", "tags": ["#preview"] }, { "platform": "X", "text": "Offline preview only. Add your Gemini key to generate captions.", "tags": ["#preview"] }, { "platform": "LinkedIn", "text": "Offline preview only. Add your Gemini key to generate captions.", "tags": ["#preview"] } ] }
+  },
+  "vendorFsrs": false,
+  "vendorPdfjs": false,
+  "buyoutLink": "",
+  "proKey": "captionpilot",
+  "proPrice": "12.99",
+  "about": { "name": "CaptionPilot", "body": "<p>CaptionPilot is a local-first AI caption and hashtag tool. You enter a topic, tone, and platforms (Instagram, TikTok, X, LinkedIn), and it suggests caption versions and hashtags. All data stays on your device. No accounts, no servers, no telemetry.</p><h3>What it is not</h3><p>CaptionPilot does not connect to any social platform API, does not authenticate with any platform, and never publishes or schedules a post. It only produces text that you copy and post yourself. It also does not analyze your account or track growth.</p><h3>AI</h3><p>AI features use a bring-your-own-key model: requests go directly from your browser to the provider you configure (Gemini in v1). We are not in the middle, we do not store your key, and your key is held only for the session. Captions are AI-generated, informational, and may contain errors; hashtags are algorithmic suggestions — review before posting.</p><h3>Limits</h3><p>The free tier includes 10 AI generations per day. Pro is a one-time payment that unlocks unlimited generations, the publishing calendar, the template library, and local history.</p>" }
+};</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>
