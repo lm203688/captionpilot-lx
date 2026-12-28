@@ -62,8 +62,12 @@ export function makeDb(config) {
   }
 
   function add(store, rec) {
+    /* Records created by the business modules carry id:null. A null/undefined id is not
+       a valid key for an autoIncrement store, so drop it and let the store assign one. */
+    const clean = Object.assign({}, rec);
+    if (clean.id === null || clean.id === undefined) delete clean.id;
     return tx(store, 'readwrite').then((t) => new Promise((resolve, reject) => {
-      const r = t.objectStore(store).add(rec);
+      const r = t.objectStore(store).add(clean);
       r.onsuccess = () => resolve(r.result);
       t.onerror = () => reject(t.error);
       t.onabort = () => reject(t.error);
