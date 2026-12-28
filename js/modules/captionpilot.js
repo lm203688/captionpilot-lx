@@ -108,14 +108,13 @@ function makeCaptionPilot(ctx) {
   const cfg = (ctx.config && ctx.config.captionpilot) || {};
   const FREE_MAX = cfg.freeGenerations == null ? 10 : cfg.freeGenerations;
   const db = ctx.db;
-  const pro = ctx.pro;
   const gemini = ctx.gemini;
   const settings = ctx.settings;
   const DAILY_KEY = 'captionpilot_daily';
 
   const api = {
     freeMax: FREE_MAX,
-    isPro: () => Boolean(pro && pro.isPro && pro.isPro()),
+    isPro: () => Boolean(ctx.pro && ctx.pro.isPro && ctx.pro.isPro()),
     dailyInfo() {
       let d;
       try { d = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}'); } catch (e) { d = {}; }
